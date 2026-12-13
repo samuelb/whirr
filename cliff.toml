@@ -30,17 +30,17 @@ conventional_commits = true
 filter_unconventional = false
 protect_breaking_commits = true
 filter_commits = false
-tag_pattern = "v[0-9]+\\.[0-9]+\\.[0-9]+"
+tag_pattern = "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
 sort_commits = "newest"
 commit_parsers = [
   { message = "^Release v", skip = true },
   { message = "^Merge ", skip = true },
-  { message = "^feat", group = "<!-- 0 -->Features" },
-  { message = "^fix", group = "<!-- 1 -->Bug Fixes" },
-  { message = "^perf", group = "<!-- 2 -->Performance" },
-  { message = "^refactor", group = "<!-- 3 -->Refactoring" },
-  { message = "^docs", group = "<!-- 4 -->Documentation" },
-  { message = "^test", group = "<!-- 5 -->Testing" },
-  { message = "^(build|ci|chore)", group = "<!-- 6 -->Miscellaneous" },
+  { message = "^feat[(!:]", group = "<!-- 0 -->Features" },
+  { message = "^fix[(!:]", group = "<!-- 1 -->Bug Fixes" },
+  { message = "^perf[(!:]", group = "<!-- 2 -->Performance" },
+  { message = "^refactor[(!:]", group = "<!-- 3 -->Refactoring" },
+  { message = "^docs[(!:]", group = "<!-- 4 -->Documentation" },
+  { message = "^test[(!:]", group = "<!-- 5 -->Testing" },
+  { message = "^(build|ci|chore)[(!:]", group = "<!-- 6 -->Miscellaneous" },
   { message = ".*", group = "<!-- 7 -->Other" },
 ]
